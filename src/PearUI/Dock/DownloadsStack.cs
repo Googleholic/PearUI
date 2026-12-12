@@ -152,7 +152,8 @@ public sealed class DownloadsStack : OverlayWindow
     {
         var img = new Image { Width = Thumb, Height = Thumb, Stretch = Stretch.Uniform };
         RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
-        Task.Run(() => (_downloads ? ShellIcons.GetPreview(path, 128) : null /* it reads the whole file: a cloud folder would download it */) ?? ShellIcons.GetThumbnail(path, 128)).ContinueWith(t => img.Source = t.Result,
+        if (Directory.Exists(path)) img.Source = DockWindow.FolderPicture;   // the same blue folder as in Finder
+        else Task.Run(() => (_downloads ? ShellIcons.GetPreview(path, 128) : null /* it reads the whole file: a cloud folder would download it */) ?? ShellIcons.GetThumbnail(path, 128)).ContinueWith(t => img.Source = t.Result,
             TaskScheduler.FromCurrentSynchronizationContext());
 
         var name = new TextBlock

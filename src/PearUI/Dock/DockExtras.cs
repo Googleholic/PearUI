@@ -56,6 +56,20 @@ public partial class DockWindow
     }
 
     // ===================== folders =====================
+    /// <summary>The blue folder, as Finder draws it.</summary>
+    internal static readonly ImageSource FolderPicture = DrawFolder();
+
+    private static ImageSource DrawFolder()
+    {
+        var group = new DrawingGroup();
+        group.Children.Add(new GeometryDrawing(Brushes.Transparent, null, new RectangleGeometry(new Rect(-5, -11, 74, 74))));   // square, with the room other icons have
+        group.Children.Add(new GeometryDrawing(new SolidColorBrush(Color.FromRgb(0x3B, 0x93, 0xDC)), null, Geometry.Parse("M4,2 H22 L29,9 H60 A4,4 0 0 1 64,13 V46 A4,4 0 0 1 60,50 H4 A4,4 0 0 1 0,46 V6 A4,4 0 0 1 4,2 Z")));
+        group.Children.Add(new GeometryDrawing(new LinearGradientBrush(Color.FromRgb(0x7C, 0xCB, 0xFF), Color.FromRgb(0x43, 0xA6, 0xF5), 90), null, Geometry.Parse("M0,17 A4,4 0 0 1 4,13 H60 A4,4 0 0 1 64,17 V46 A4,4 0 0 1 60,50 H4 A4,4 0 0 1 0,46 Z")));
+        var picture = new DrawingImage(group);
+        picture.Freeze();
+        return picture;
+    }
+
     private static string FolderName(string path)
     {
         string name = System.IO.Path.GetFileName(path.TrimEnd('\\', '/'));

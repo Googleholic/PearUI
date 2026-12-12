@@ -116,7 +116,7 @@ public partial class DockWindow : OverlayWindow
                 else if (i.Kind == Kind.Trash && i.View?.Image != null) LoadIconAsync(i.View.Image, TrashParsingName, useCache: false);
             }
             foreach (var i in _items)
-                if (i.View?.Image != null && i.IconSource != null && i.Kind is Kind.App or Kind.Downloads or Kind.Folder)
+                if (i.View?.Image != null && i.IconSource != null && i.Kind is Kind.App or Kind.Downloads)
                     LoadIconAsync(i.View.Image, AppCatalog.Instance.IconFor(i.IconSource));
         });
         MacIcons.IconsChanged += reloadIcons;
@@ -228,7 +228,7 @@ public partial class DockWindow : OverlayWindow
             if (i.View?.Image == null) continue;
             if (i.Kind == Kind.AllApps) i.View.Image.Source = AllAppsPicture();
             else if (i.Kind == Kind.Trash) LoadIconAsync(i.View.Image, TrashParsingName, useCache: false);
-            else if (i.IconSource != null && i.Kind is Kind.App or Kind.Downloads or Kind.Folder)
+            else if (i.IconSource != null && i.Kind is Kind.App or Kind.Downloads)
                 LoadIconAsync(i.View.Image, AppCatalog.Instance.IconFor(i.IconSource));
         }
     });
@@ -443,6 +443,7 @@ public partial class DockWindow : OverlayWindow
             };
 
             if (it.Kind == Kind.AllApps) img.Source = AllAppsPicture();
+            else if (it.Kind == Kind.Folder) img.Source = FolderPicture;
             else if (it.Kind == Kind.Window) LoadWindowPicture(img, it.Window, it.IconSource);
             else if (it.Kind == Kind.MissionControl) img.Source = AllApps.MissionControlIcon.Create();
             else LoadIconAsync(img, AppCatalog.Instance.IconFor(it.IconSource)); // link-style apps (Steam games) have separate icon files
