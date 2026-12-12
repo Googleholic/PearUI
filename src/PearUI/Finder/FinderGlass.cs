@@ -49,7 +49,8 @@ internal sealed partial class FinderWindow
             foreach (var d in DriveInfo.GetDrives())
             {
                 if (!d.IsReady || d.DriveType != DriveType.Fixed || d.DriveFormat != "FAT32") continue;
-                var m = Regex.Match(d.VolumeLabel, @"^([^\s@]+@([^\s@.]+)[^\s@]*) - ");
+                // "name@example.com - Google Drive", cut to 32 characters: a long address leaves only "name@example.com -...".
+                var m = Regex.Match(d.VolumeLabel, @"^([^\s@]+@([^\s@.]+)[^\s@]*?)( -|\.\.\.|$)");
                 if (!m.Success) continue;
                 // Straight into My Drive, unless there is something beside it (shared drives).
                 var inside = d.RootDirectory.EnumerateDirectories().Where(x => (x.Attributes & FileAttributes.Hidden) == 0).Take(2).ToList();
