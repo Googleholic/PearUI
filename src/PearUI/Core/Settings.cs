@@ -86,6 +86,7 @@ public class AppSettings
     public bool ClipboardImages { get; set; }
     /// <summary>More menu bar items (each can be switched off).</summary>
     public bool MenuBarShowBrightness { get; set; } = true;
+    public List<string> MonitorsWithoutBrightness { get; set; } = new(); // models that did not obey a brightness command (SAM7797): dimmed in software instead
     public bool MenuBarShowDisks { get; set; } = true;
     /// <summary>A chip with the current input method (中 / 英 / EN…) in the status items; click it to switch an IME between its native mode and letters.</summary>
     public bool MenuBarShowInputSource { get; set; }

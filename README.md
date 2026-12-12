@@ -246,7 +246,7 @@ Most classic Windows apps, yes. Apps built on Chrome-style engines (Chrome, Edge
 
 - Windows apps don't publish their menus, so File / Edit / View send the usual shortcuts instead of showing the app's own menu items.
 - Three- and four-finger gestures belong to Windows. Set one to `Alt` + `F1` in *Settings → Bluetooth & devices → Touchpad* to open All Apps.
-- Brightness only works on built-in laptop displays.
+- Monitors that cannot be told their brightness over the cable are dimmed in software: the picture gets darker, not the backlight.
 - Stage Manager works on the main display only.
 
 ---

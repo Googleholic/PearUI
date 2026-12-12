@@ -473,6 +473,7 @@ public partial class App : Application
 
     private void OnDisplaysChanged()
     {
+        Core.ScreenBrightness.DisplaysChanged();
         _displayDebounce ??= new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
         _displayDebounce.Stop();
         _displayDebounce.Tick -= DisplayTick;

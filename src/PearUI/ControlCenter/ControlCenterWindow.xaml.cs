@@ -70,6 +70,7 @@ public partial class ControlCenterWindow : Shell.OverlayWindow
         ApplyTileBrushes();
         double s = Win32.GetScaleForScreen(screen);
         _shownAt = DateTime.Now;
+        _screen = screen;
         Show();
         var hwnd = new WindowInteropHelper(this).Handle;
         int w = (int)Math.Ceiling(Width * s);
@@ -162,10 +163,11 @@ public partial class ControlCenterWindow : Shell.OverlayWindow
     private async Task SyncBrightnessAsync(bool first)
     {
         if (BrightnessSlider.IsMouseCaptured) return;
-        int? b = await Task.Run(SystemStatus.GetBrightness); // WMI is slow: keep it off the UI thread
-        if (BrightnessSlider.IsMouseCaptured) return;
-        BrightnessSlider.IsEnabled = b != null; // external monitors: no brightness control
-        if (b != null) { BrightnessSlider.Value = b.Value; _lastBrightness = b.Value; }
+        // The display this panel is open on.
+        if (_screen is not { } screen) return;
+        int b = await Task.Run(() => ScreenBrightness.Get(screen)); // a monitor answers slowly: keep it off the UI thread
+        if (BrightnessSlider.IsMouseCaptured || screen != _screen) return;
+        BrightnessSlider.Value = _lastBrightness = b;
     }
 
     private void Focus_Click(object sender, RoutedEventArgs e)
@@ -206,13 +208,14 @@ public partial class ControlCenterWindow : Shell.OverlayWindow
 
     // ---------- sliders ----------
     private int _lastBrightness = -1;
+    private Forms.Screen _screen;
 
     private void Brightness_Changed(object sender, double value)
     {
         int v = (int)Math.Round(value);
         if (v == _lastBrightness) return;
         _lastBrightness = v;
-        Task.Run(() => SystemStatus.SetBrightness(v)); // WMI is slow: keep dragging smooth
+        if (_screen != null) ScreenBrightness.Set(_screen, v);
     }
 
     private static string VolumeIcon(double v, bool mute) =>
