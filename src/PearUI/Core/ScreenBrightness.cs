@@ -81,7 +81,7 @@ internal static class ScreenBrightness
         });
     }
 
-    /// <summary>Monitors known to reset when told their brightness. SAM7797: Samsung Odyssey Ark, seen to drop off at every command.</summary>
+    /// <summary>Monitors known to reset when told their brightness. SAM7797: Samsung Odyssey G91SD (OLED G9), seen to drop off at every command.</summary>
     private static readonly string[] Never = { "SAM7797" };
 
     private static bool MayTell(string id) => !Never.Contains(id) && !SettingsStore.Current.MonitorsWithoutBrightness.Contains(id);
