@@ -461,10 +461,14 @@ internal sealed partial class FinderWindow : Window
         Row("Videos", Known(Environment.SpecialFolder.MyVideos, "Videos"), "");
 
         string cloud = Environment.GetEnvironmentVariable("OneDrive") ?? Environment.GetEnvironmentVariable("OneDriveConsumer");
-        if (!string.IsNullOrEmpty(cloud) && Directory.Exists(cloud))
+        bool oneDrive = !string.IsNullOrEmpty(cloud) && Directory.Exists(cloud);
+        var google = GoogleDrives();
+        if (oneDrive || google.Count > 0) Section("Cloud");
+        if (oneDrive) Row("OneDrive", cloud, "");
+        foreach (var g in google)
         {
-            Section("Cloud");
-            Row("OneDrive", cloud, "");
+            Row(g.Name, g.Path, "");
+            _sidebarRows[^1].Row.ToolTip = g.Account;
         }
 
         Section("Locations");
@@ -473,7 +477,7 @@ internal sealed partial class FinderWindow : Window
         {
             foreach (var d in DriveInfo.GetDrives())
             {
-                if (!d.IsReady) continue;
+                if (!d.IsReady || google.Any(g => g.Root == d.Name)) continue;
                 Row(DriveName(d), d.RootDirectory.FullName, d.DriveType == DriveType.Removable ? "" : "");
             }
         }
