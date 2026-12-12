@@ -14,6 +14,23 @@ internal sealed partial class FinderWindow
 {
     private const double SidebarWidth = 216, SidebarInset = 8, SidebarRadius = 14, BarHeight = 52;
 
+    // Room above the sidebar's first row: only as much as the window needs to be grabbed there, or the red, yellow and green buttons when they are on that side.
+    private double SidebarTop => _lightsRight != _rightToLeft ? 24 : BarHeight;
+
+    /// <summary>The accent colour, made lighter (or darker) until it can be seen on the window.</summary>
+    private static Brush AccentInk
+    {
+        get
+        {
+            var c = ThemeManager.Accent;
+            double Light(Color q) => (0.299 * q.R + 0.587 * q.G + 0.114 * q.B) / 255;
+            byte to = Dark ? (byte)255 : (byte)0;
+            for (int i = 0; i < 12 && (Dark ? Light(c) < 0.6 : Light(c) > 0.5); i++)
+                c = Color.FromRgb((byte)(c.R + (to - c.R) * 0.12), (byte)(c.G + (to - c.G) * 0.12), (byte)(c.B + (to - c.B) * 0.12));
+            return new SolidColorBrush(c);
+        }
+    }
+
     private readonly Surface _surface = new();
     private readonly Border _sidebarPane = new() { Margin = new Thickness(SidebarInset), CornerRadius = new CornerRadius(SidebarRadius), BorderThickness = new Thickness(1) };
     private readonly List<Border> _capsules = new();

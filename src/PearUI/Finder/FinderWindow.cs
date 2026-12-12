@@ -317,7 +317,7 @@ internal sealed partial class FinderWindow : Window
         root.Children.Add(sidebarHost);
 
         // The empty strip above the sidebar moves the window too (the toolbar is not the only place to grab it).
-        var sidebarTop = new Border { Height = BarHeight, VerticalAlignment = VerticalAlignment.Top, Background = Brushes.Transparent };
+        var sidebarTop = new Border { Height = SidebarTop, VerticalAlignment = VerticalAlignment.Top, Background = Brushes.Transparent };
         Grid.SetColumn(sidebarTop, sidebarColumn);
         root.Children.Add(sidebarTop);
         AttachDrag(sidebarTop);
@@ -438,7 +438,7 @@ internal sealed partial class FinderWindow : Window
     // ---------------------------------------------------------------- the sidebar
     private UIElement BuildSidebar()
     {
-        var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = _sidebar, Margin = new Thickness(0, BarHeight - SidebarInset, 0, 8) };
+        var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = _sidebar, Margin = new Thickness(0, SidebarTop - SidebarInset, 0, 8) };
         if (_rightToLeft) scroll.FlowDirection = FlowDirection.RightToLeft;
         BuildSidebarRows();
         return scroll;
@@ -490,7 +490,7 @@ internal sealed partial class FinderWindow : Window
 
     private void Row(string label, string path, string glyph, Action click = null)
     {
-        var icon = new TextBlock { Text = glyph, FontSize = 15, Width = 22, FlowDirection = FlowDirection.LeftToRight, VerticalAlignment = VerticalAlignment.Center, Foreground = new SolidColorBrush(ThemeManager.Accent) };
+        var icon = new TextBlock { Text = glyph, FontSize = 15, Width = 22, FlowDirection = FlowDirection.LeftToRight, VerticalAlignment = VerticalAlignment.Center, Foreground = AccentInk };
         icon.SetResourceReference(TextBlock.FontFamilyProperty, "Font.Icons");
         var text = new TextBlock { Text = label, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
         var line = new StackPanel { Orientation = Orientation.Horizontal };
@@ -1048,7 +1048,7 @@ internal sealed partial class FinderWindow : Window
         void Crumb(string text, string target, string glyph)
         {
             var line = new StackPanel { Orientation = Orientation.Horizontal };
-            var g = new TextBlock { Text = glyph, FontSize = 12, FlowDirection = FlowDirection.LeftToRight, Foreground = new SolidColorBrush(ThemeManager.Accent), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) };
+            var g = new TextBlock { Text = glyph, FontSize = 12, FlowDirection = FlowDirection.LeftToRight, Foreground = AccentInk, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) };
             g.SetResourceReference(TextBlock.FontFamilyProperty, "Font.Icons");
             line.Children.Add(g);
             line.Children.Add(new TextBlock { Text = Loc.T(text), FontSize = 11.5, VerticalAlignment = VerticalAlignment.Center, Opacity = 0.85 });
