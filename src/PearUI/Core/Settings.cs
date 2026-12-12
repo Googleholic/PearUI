@@ -150,6 +150,12 @@ public class AppSettings
     public bool DockShowRunningApps { get; set; } = true;
     /// <summary>A Mission Control button in the Dock that opens Windows Task View (Win+Tab). Off until the user adds it.</summary>
     public bool DockShowMissionControl { get; set; }
+    /// <summary>A red badge on apps that want attention: unread counts, new notifications, a flashing taskbar button.</summary>
+    public bool DockBadges { get; set; } = true;
+    /// <summary>Minimised windows sit in the Dock as small pictures, left of the Recycle Bin.</summary>
+    public bool DockMinimizedWindows { get; set; } = true;
+    /// <summary>Folders next to Downloads.</summary>
+    public List<PearUI.Dock.DockFolder> DockFolders { get; set; } = new();
     public List<PinnedApp> PinnedApps { get; set; }
 
     // Launcher

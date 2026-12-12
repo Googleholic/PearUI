@@ -153,8 +153,8 @@ public static class ShortcutActions
 
     private static void ChangeBrightness(int delta)
     {
-        int? cur = SystemStatus.GetBrightness();
-        if (cur != null) SystemStatus.SetBrightness(Math.Clamp(cur.Value + delta, 0, 100));
+        var screen = Forms.Screen.FromPoint(Forms.Cursor.Position);   // the display the pointer is on
+        Task.Run(() => ScreenBrightness.Set(screen, ScreenBrightness.Get(screen) + delta));
     }
 
     private static void RunCommand(string command)
