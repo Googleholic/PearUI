@@ -129,6 +129,13 @@ public class AppSettings
     public bool ClipboardShortcutAdded { get; set; }
     /// <summary>Set once the Win+E "open File Explorer or switch to it" shortcut has been offered to an existing install.</summary>
     public bool ExplorerShortcutAdded { get; set; }
+    /// <summary>Set once the Win+Shift+X "copy text from the screen" shortcut has been offered.</summary>
+    public bool CopyTextShortcutAdded { get; set; }
+    /// <summary>The Focus tile's modes (see ControlCenter/FocusModes.cs), the one that is on, and whether notifications were silenced before it.</summary>
+    public List<PearUI.ControlCenter.FocusMode> FocusModes { get; set; } = new();
+    public string ActiveFocus { get; set; }
+    public bool QuietBeforeFocus { get; set; }
+    public bool FocusModesSeeded { get; set; }
     /// <summary>Alt+1 … Alt+9 and Alt+0 switch to the numbered windows of the current desktop.</summary>
     public bool WindowNumberShortcuts { get; set; } = true;
     /// <summary>Win+1 … Win+0 switch to virtual desktops 1 … 10; Win+Shift+1 … 0 move the window in front to one.</summary>

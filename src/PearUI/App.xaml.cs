@@ -299,6 +299,14 @@ public partial class App : Application
                     s.Shortcuts.Add(new Shell.ShortcutBinding { Keys = "Win+E", Action = "explorer" });
                 SettingsStore.Save(raiseEvent: false);
             }
+            if (!s.CopyTextShortcutAdded)
+            {
+                s.CopyTextShortcutAdded = true;
+                s.Shortcuts ??= new();
+                if (!s.Shortcuts.Any(b => b.Action == "copytext" || string.Equals(b.Keys, "Win+Shift+X", StringComparison.OrdinalIgnoreCase)))
+                    s.Shortcuts.Add(new Shell.ShortcutBinding { Keys = "Win+Shift+X", Action = "copytext" });
+                SettingsStore.Save(raiseEvent: false);
+            }
             Shell.Shortcuts.Reload();
 
         });

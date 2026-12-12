@@ -117,9 +117,9 @@ public partial class ControlCenterWindow : Shell.OverlayWindow
             bool stage = StageManager.StageManager.Instance.Enabled;
             StageToggle.IsChecked = stage;
 
-            FocusToggle.IsChecked = SystemStatus.GetDoNotDisturb();
+            FocusToggle.IsChecked = FocusModes.IsOn;
             DarkToggle.IsChecked = ThemeManager.IsDark; // what PearUI shows, not only what Windows is set to
-            FocusSub.Text = FocusToggle.IsChecked == true ? Loc.T("Do Not Disturb") : Loc.T("Off");
+            FocusSub.Text = FocusModes.Label;
             BluetoothSub.Text = !BluetoothToggle.IsEnabled ? Loc.T("Unavailable") : BluetoothToggle.IsChecked == true ? Loc.T("On") : Loc.T("Off");
             DarkSub.Text = DarkToggle.IsChecked == true ? Loc.T("On") : Loc.T("Off");
 
@@ -172,8 +172,9 @@ public partial class ControlCenterWindow : Shell.OverlayWindow
 
     private void Focus_Click(object sender, RoutedEventArgs e)
     {
-        SystemStatus.SetDoNotDisturb(FocusToggle.IsChecked == true);
-        FocusSub.Text = FocusToggle.IsChecked == true ? Loc.T("Do Not Disturb") : Loc.T("Off");
+        FocusToggle.IsChecked = FocusModes.IsOn;   // the menu decides
+        var at = FocusToggle.PointToScreen(new Point(0, FocusToggle.ActualHeight + 6));
+        FocusModes.ShowMenu((int)at.X, (int)at.Y);
     }
 
     // ---------- toggles ----------
